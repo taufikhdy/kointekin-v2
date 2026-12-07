@@ -1,0 +1,564 @@
+/* =======================================================================
+   TAMPILAN BUKU KOTRETAN + STEPPER BERNOMOR 1, 2, 3 (RESPONSIF)
+   ======================================================================= */
+:root {
+  --meja: #e5e0d5;
+  --kertas: #fcfbf7;
+  --garis: #e2e8f0;
+  --margin-merah: #e18d8d;
+  --tinta-hitam: #1e293b;
+  --tinta-biru: #0b57d0;
+  --biru-muda: #dbeafe;
+  --biru-pucat: #eff6ff;
+  --abu: #64748b;
+  --hijau-bg: #dcfce7;
+  --hijau-garis: #15803d;
+  --merah-bg: #fee2e2;
+  --merah-garis: #b91c1c;
+  --kuning-bg: #fef9c3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--meja);
+  color: var(--tinta-hitam);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  padding: 20px 12px 50px;
+}
+
+/* Lembar Buku Tulis */
+.buku {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: var(--kertas);
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Garis Margin Merah Vertikal */
+.buku::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 1.5px;
+  background-color: var(--margin-merah);
+  pointer-events: none;
+  z-index: 1;
+}
+
+header {
+  padding: 20px 24px 16px 68px;
+  border-bottom: 2px solid var(--tinta-hitam);
+}
+
+.kicker {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: var(--abu);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link-panduan {
+  color: var(--tinta-biru);
+  text-decoration: none;
+  font-weight: 700;
+  background: var(--biru-pucat);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #bfdbfe;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+
+.link-panduan:hover {
+  background: var(--biru-muda);
+}
+
+header h1 {
+  font-family: "Georgia", serif;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-top: 6px;
+}
+
+/* Area Tulis Bergaris */
+.halaman {
+  padding: 22px 26px 32px 68px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 33px,
+    var(--garis) 33px,
+    var(--garis) 34px
+  );
+}
+
+/* Tombol Uji Cepat (Preset) */
+.preset-area {
+  margin-bottom: 18px;
+}
+
+.preset-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--abu);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 0.88rem;
+  padding: 6px 11px;
+  background: var(--kertas);
+  border: 1px dashed var(--tinta-hitam);
+  border-radius: 6px;
+  color: var(--tinta-hitam);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.chip:hover {
+  background: var(--kuning-bg);
+  border-style: solid;
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* Kotak Input Kotretan */
+.kotak-kotret {
+  background: var(--kertas);
+  border: 1.5px solid var(--tinta-hitam);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label.judul-kecil {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--abu);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tinta-hitam);
+  margin-bottom: 16px;
+  min-height: 44px;
+}
+
+/* Tampilan Penulisan Integral ala Buku Tulis */
+.baris-integral {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px;
+  background: rgba(11, 87, 208, 0.04);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.simbol-int-grup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.batas-input {
+  width: 48px;
+  height: 28px;
+  text-align: center;
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 0.95rem;
+  color: var(--tinta-biru);
+  font-weight: bold;
+  border: 1px dashed var(--tinta-biru);
+  border-radius: 4px;
+  padding: 2px;
+  background: #fff;
+}
+
+.simbol-int {
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 2.7rem;
+  line-height: 0.9;
+  user-select: none;
+}
+
+.pola-ekspresi {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 1.25rem;
+}
+
+.angka-tinta {
+  width: 54px;
+  height: 34px;
+  text-align: center;
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--tinta-biru);
+  border: none;
+  border-bottom: 1.5px dashed var(--tinta-biru);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 4px 4px 0 0;
+  padding: 2px;
+  outline: none;
+}
+
+.angka-tinta:focus {
+  background: var(--biru-pucat);
+  border-bottom-style: solid;
+}
+
+.pangkat-tinta {
+  width: 42px;
+  height: 28px;
+  font-size: 0.95rem;
+  transform: translateY(-10px);
+}
+
+.dx-simbol {
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 1.25rem;
+}
+
+.catatan-batas {
+  font-size: 0.82rem;
+  color: var(--abu);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.btn-hitung {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--tinta-biru);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-hitung:hover {
+  background: #0842a0;
+}
+
+.btn-hitung:active {
+  transform: scale(0.99);
+}
+
+/* =======================================================================
+   AREA HASIL & STEPPER KOTRETAN BERNOMOR (1, 2, 3, DST. SEPERTI GAMBAR)
+   ======================================================================= */
+.hasil-area {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 2px solid var(--tinta-hitam);
+}
+
+.kotak-jawaban {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border-left: 5px solid;
+  margin-bottom: 20px;
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sukses {
+  background: var(--hijau-bg);
+  border-color: var(--hijau-garis);
+}
+
+.gagal {
+  background: var(--merah-bg);
+  border-color: var(--merah-garis);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.judul-kotretan {
+  font-family: "Georgia", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--tinta-hitam);
+  margin-bottom: 14px;
+}
+
+/* Wadah Alur Step-by-Step */
+.stepper-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-item {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+/* Kolom Kiri: Lingkaran Angka + Garis Penghubung Vertikal */
+.step-kiri {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 38px;
+}
+
+.step-nomor {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--tinta-biru);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(11, 87, 208, 0.28);
+  flex-shrink: 0;
+}
+
+.step-garis {
+  width: 2.5px;
+  flex-grow: 1;
+  background-color: #3b82f6;
+  min-height: 16px;
+}
+
+/* Sembunyikan garis bawah pada langkah terakhir */
+.step-item:last-child .step-garis {
+  display: none;
+}
+
+/* Kolom Kanan: Kartu Putih Langkah Kotretan */
+.step-kartu {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+}
+
+.step-item:last-child .step-kartu {
+  margin-bottom: 0;
+}
+
+.step-judul {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.step-isi {
+  font-size: 0.94rem;
+  color: #334155;
+  line-height: 1.7;
+}
+
+/* Kotak Rumus / Baris Hitung Kotretan di dalam Kartu */
+.rumus-baris {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-left: 3px solid var(--tinta-biru);
+  border-radius: 6px;
+  font-family: "Cambria Math", "Georgia", serif;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.coret {
+  text-decoration: line-through;
+  text-decoration-color: #dc2626;
+  text-decoration-thickness: 2px;
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.sorot-biru {
+  color: var(--tinta-biru);
+  font-weight: bold;
+}
+
+/* Tampilan Pecahan Bertingkat yang Mudah Dibaca */
+.pecahan {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.94em;
+  line-height: 1.15;
+}
+
+.pecahan > span:first-child {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 4px 1px;
+}
+
+.pecahan > span:last-child {
+  padding: 1px 4px 0;
+}
+
+/* Tabel Verifikasi & Tabel Tanzalin */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.86rem;
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 8px;
+  text-align: center;
+}
+
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.status-lulus {
+  color: #15803d;
+  font-weight: 700;
+}
+
+footer {
+  display: block;
+  text-align: center;
+  padding: 10px 16px 24px;
+}
+
+footer .developer {
+  font-size: 0.8rem;
+  color: var(--abu);
+  line-height: 1.5;
+}
+
+/* =======================================================================
+   OPTIMASI KHUSUS LAYAR HP (<= 600px)
+   ======================================================================= */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    background-color: var(--kertas);
+  }
+
+  .buku {
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  .buku::before {
+    left: 14px;
+  }
+
+  header {
+    padding: 14px 14px 12px 24px;
+  }
+
+  header h1 {
+    font-size: 1.32rem;
+  }
+
+  .halaman {
+    padding: 14px 14px 28px 24px;
+  }
+
+  select {
+    font-size: 16px;
+  }
+
+  .batas-input,
+  .angka-tinta {
+    font-size: 16px;
+  }
+
+  .step-item {
+    gap: 10px;
+  }
+
+  .step-kiri {
+    width: 32px;
+  }
+
+  .step-nomor {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .step-kartu {
+    padding: 12px 12px;
+  }
+
+  table {
+    font-size: 0.78rem;
+  }
+
+  th,
+  td {
+    padding: 6px 4px;
+  }
+}

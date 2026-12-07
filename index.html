@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <title>KoinTekin — Kotretan Integral (Kasus E)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="buku">
+      <header>
+        <div class="kicker">
+          <span>Matematika Dasar &bull; Teknik Integrasi</span>
+          <a href="userguide.html" class="link-panduan">📖 Panduan Pengguna</a>
+        </div>
+        <h1>Kotretan Integral &amp; Teknik Integrasi</h1>
+      </header>
+
+      <main class="halaman">
+        <!-- Tombol Uji Cepat untuk Demo & Pengujian Kasus Wajib -->
+        <div class="preset-area">
+          <span class="preset-label">Uji Cepat (Contoh &amp; Kasus Wajib):</span>
+          <div class="chip-list">
+            <button
+              type="button"
+              class="chip"
+              onclick="isiContoh('dasar', '0', '2', 3, -2, 0)"
+            >
+              &int;<sub>0</sub><sup>2</sup> (3x&sup2; &minus; 2x) dx
+            </button>
+            <button
+              type="button"
+              class="chip"
+              onclick="isiContoh('sub1', '', '', 2, 1, 3)"
+            >
+              &int; (2x + 1)&sup3; dx
+            </button>
+            <button
+              type="button"
+              class="chip"
+              onclick="isiContoh('sub2', '0', '1', 1, 1, 3)"
+            >
+              &int;<sub>0</sub><sup>1</sup> x(x&sup2; + 1)&sup3; dx
+            </button>
+            <button
+              type="button"
+              class="chip"
+              onclick="isiContoh('parsial', '', '', 1, 1, 1)"
+            >
+              &int; x(x + 1) dx
+            </button>
+            <button
+              type="button"
+              class="chip"
+              onclick="isiContoh('dasar', '2', '0', 0, 1, 0)"
+            >
+              Wajib: &int;<sub>2</sub><sup>0</sup> x dx
+            </button>
+            <button
+              type="button"
+              class="chip"
+              onclick="isiContoh('sub1', '', '', 2, 1, -1)"
+            >
+              Wajib: Tolak n = &minus;1
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Input Posisi Kotret Templat Rumus -->
+        <div class="kotak-kotret">
+          <label class="judul-kecil" for="jenisIntegral"
+            >1. Pilih Jenis Integral:</label
+          >
+          <select id="jenisIntegral" onchange="gantiTemplate()">
+            <option value="dasar">
+              Integral Dasar: &int; (ax&sup2; + bx + c) dx
+            </option>
+            <option value="sub1">
+              Substitusi 1: &int; (ax + b)&#8319; dx
+            </option>
+            <option value="sub2">
+              Substitusi 2: &int; x(ax&sup2; + b)&#8319; dx
+            </option>
+            <option value="parsial">
+              Integral Parsial: &int; x(ax + b)&#8319; dx
+            </option>
+          </select>
+
+          <label class="judul-kecil"
+            >2. Isi Batas (Opsional) &amp; Koefisien di Atas Templat Rumus:</label
+          >
+          <div class="baris-integral">
+            <!-- Simbol Integral dengan Kotak Batas Atas (b) & Bawah (a) -->
+            <div class="simbol-int-grup">
+              <input
+                type="number"
+                id="batasB"
+                class="batas-input"
+                value="2"
+                placeholder="b"
+                step="any"
+                inputmode="decimal"
+                title="Batas atas b (kosongkan jika tak tentu)"
+              />
+              <span class="simbol-int">&int;</span>
+              <input
+                type="number"
+                id="batasA"
+                class="batas-input"
+                value="0"
+                placeholder="a"
+                step="any"
+                inputmode="decimal"
+                title="Batas bawah a (kosongkan jika tak tentu)"
+              />
+            </div>
+
+            <!-- Template Input Koefisien yang Berubah Sesuai Jenis Integral -->
+            <div id="templateIntegran" class="pola-ekspresi"></div>
+
+            <span class="dx-simbol">dx</span>
+          </div>
+
+          <div class="catatan-batas">
+            * Kosongkan kotak kecil <b>a</b> dan <b>b</b> di simbol &int; untuk
+            <b>Integral Tak Tentu (+ C)</b>, atau isi keduanya untuk
+            <b>Integral Tentu</b>.
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-hitung"
+          onclick="hitungIntegral()"
+        >
+          Hitung Kotretan Lengkap &amp; Verifikasi Turunan
+        </button>
+
+        <!-- Area Output Kotretan Step-by-Step -->
+        <div id="areaHasil" class="hasil-area" style="display: none"></div>
+      </main>
+
+      <footer>
+        <p class="developer">
+          Oleh Sabilal Rasya &bull; Muhammad Farrel As-Shafwan &bull; Taufik
+          Hidayat
+          <br />
+          Referensi Materi: Teknik Integrasi (Fahmi Candra Permana)
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
